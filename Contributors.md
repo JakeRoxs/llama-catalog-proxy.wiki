@@ -22,11 +22,29 @@ Before opening a pull request, run the relevant local checks. [CI](https://githu
 
 ## Container image publishing
 
-Publishing is a maintainer-only operation. It is not a contributor prerequisite and is not triggered by pull requests.
+Publishing is not a contributor prerequisite and is not triggered by pull requests.
+
+### Staging from `main`
+
+Pushes to `main` that change container build inputs publish a `staging` image in the same GHCR
+package. This includes Go source and dependencies, embedded web assets, container build files,
+and the publishing workflow itself. README-only changes and changes limited to Go or browser unit
+tests do not trigger staging. Staging builds do not update `latest` or versioned release tags and
+do not deploy the image anywhere.
+
+Use `staging` to follow staging builds or `staging-sha-<short-sha>` to select a specific commit.
+The proxy reports a version such as `0.0.0-staging.sha1a2b3c4` for these builds.
+
+To try the staging image with the standard Compose file:
+
+```sh
+LLAMA_CATALOG_PROXY_TAG=staging docker compose pull
+LLAMA_CATALOG_PROXY_TAG=staging docker compose up -d
+```
 
 ### Automatic publish (tag-triggered)
 
-Push a `v`-prefixed semantic-version tag (`v0.1.0`, `v1.2.3-rc1`) to trigger the [publish workflow](https://github.com/JakeRoxs/llama-catalog-proxy/actions/workflows/release.yml). The workflow:
+Maintainers can push a `v`-prefixed semantic-version tag (`v0.1.0`, `v1.2.3-rc1`) to trigger the [publish workflow](https://github.com/JakeRoxs/llama-catalog-proxy/actions/workflows/release.yml). The workflow:
 
 1. Validates the tag as a semantic version.
 2. Checks out the tagged ref.
