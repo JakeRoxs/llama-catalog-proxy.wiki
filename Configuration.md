@@ -57,7 +57,7 @@ Header values, API keys, and request bodies are not logged.
 `max_json_request_body_bytes` limits uncompressed JSON bodies that must be buffered for model-aware
 routing. Oversized JSON requests return `413 Request Entity Too Large`. Explicitly non-JSON,
 compressed, and path-routed request bodies remain streaming passthroughs when peer routing is
-disabled; see [peer routing and request limits](Federation#peer-routing-and-request-limits)
+disabled; see [peer routing and request limits](Federation-Routing#peer-routing-and-request-limits)
 for its inspection and media-type restrictions.
 
 Environment overrides:
