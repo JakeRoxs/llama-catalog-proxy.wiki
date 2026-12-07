@@ -44,9 +44,11 @@ The benchmark CLI still uses its separate diagnostics credential.
 
 ### Start a run and check its status
 
-Opening the UI or signing in does not start inference. The backend and model selectors are populated
-from the proxy's cached catalog; selecting a catalog entry does not mean its model is ready. The
-benchmark still requires fresh readiness evidence before inference. Review the limits, explicitly
+Opening the UI or signing in does not start inference. The selectors use the cached catalog of
+backends configured directly on this proxy. For a federated model, open Benchmark Lab on the node
+that owns the model so preflight can use that node's readiness evidence. Selecting a catalog entry
+does not mean its model is ready; the benchmark requires fresh readiness evidence before sending
+inference. Review the limits, explicitly
 acknowledge possible interference, and select **Start benchmark**. At most
 one job runs per proxy process. Canceling is asynchronous and may produce a partial report. Job
 status retains only the latest job in memory and is lost on restart; reports remain in the mounted
